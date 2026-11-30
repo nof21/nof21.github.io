@@ -1,8 +1,8 @@
 # Written by scripts/update_publications.py. Do not edit by hand.
 publications: 19
-citations: 227
+citations: 225
 h_index: 7
-i10_index: 5
+i10_index: 4
 source: OpenAlex
 source_url: https://openalex.org/A5024815350
-updated: '2026-11-23'
+updated: '2026-11-30'
