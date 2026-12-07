@@ -308,6 +308,22 @@ def bibtex_key(people: list[dict], year: int, title: str) -> str:
     return f"{family}{year}{(words[0] if words else 'paper').capitalize()}"
 
 
+def unique_bibtex_key(key: str, title: str) -> str:
+    """Avoid clashing with keys already in publications.bib (e.g. two 2026 'Resource...' papers)."""
+    existing = set(re.findall(r"@\w+\s*\{\s*([^,\s]+)\s*,", BIB_FILE.read_text(encoding="utf-8"))) if BIB_FILE.exists() else set()
+    if key not in existing:
+        return key
+    words = [w.capitalize() for w in slugify(title).split("-") if w not in STOPWORDS and len(w) > 3]
+    for extra in words[1:]:
+        candidate = key + extra
+        if candidate not in existing:
+            return candidate
+    n = 2
+    while f"{key}{n}" in existing:
+        n += 1
+    return f"{key}{n}"
+
+
 def build_bibtex(key: str, rec: dict) -> str:
     entry_type = {"article-journal": "article", "chapter": "incollection", "paper-conference": "inproceedings", "book": "book", "report": "techreport"}.get(rec["csl_type"], "misc")
     container_field = {"article": "journal", "incollection": "booktitle", "inproceedings": "booktitle"}.get(entry_type)
@@ -413,7 +429,7 @@ def write_publication(rec: dict, slug: str, dry_run: bool) -> str:
     elif rec.get("oa_landing") and norm_doi(rec["oa_landing"]) != rec["doi"]:
         fm.setdefault("links", []).append({"name": "Free full text", "url": rec["oa_landing"]})
     page = f"---\n{yaml_block(fm)}---\n"
-    key = bibtex_key(rec["authors"], rec["date"].year, rec["title"])
+    key = unique_bibtex_key(bibtex_key(rec["authors"], rec["date"].year, rec["title"]), rec["title"])
     bib = fetch_crossref_bibtex(rec["doi"])
     bib = rekey_bibtex(bib, key) if bib and bib.strip().startswith("@") else build_bibtex(key, rec)
     if not dry_run:

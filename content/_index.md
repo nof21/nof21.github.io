@@ -77,5 +77,5 @@ sections:
     id: papers
     content:
       title: Selected publications
-      count: 8
+      count: 9
 ---
