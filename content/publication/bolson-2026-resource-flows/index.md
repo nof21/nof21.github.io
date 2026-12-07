@@ -20,4 +20,5 @@ image:
 links:
 - name: Publisher
   url: https://linkinghub.elsevier.com/retrieve/pii/S0921344926004222
+url_pdf: 'https://www.sciencedirect.com/science/article/pii/S0921344926004222/pdf'
 ---
