@@ -40,4 +40,5 @@ image:
   focal_point: 'center'
   # preview_only: false
 
+url_pdf: 'https://www.sciencedirect.com/science/article/pii/S0959652626003756/pdf'
 ---
