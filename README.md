@@ -43,7 +43,6 @@ Settings (types to include, news rules, DOIs to ignore) are in `data/publication
 | Homepage statement, research themes and their key papers | `content/_index.md` |
 | News posts | `content/news/<slug>/index.md` |
 | Publications | `content/publication/<slug>/index.md` + `cite.bib` |
-| CV PDF | `static/uploads/resume.pdf` |
 | Navigation | `config/_default/menus.yaml` |
 
 To add a news item (a talk, award or grant), copy any folder in `content/news/`, then change the

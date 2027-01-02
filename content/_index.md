@@ -19,10 +19,6 @@ sections:
         materials, energy and emissions that flow through industrial processes and supply
         chains, and developing methods for resource-efficient, low-carbon industry.
       buttons:
-        - text: Download CV
-          url: uploads/resume.pdf
-          icon: document-arrow-down
-          primary: true
         - text: Get in touch
           url: mailto:n.o.faverobolson@bham.ac.uk
           icon: envelope
